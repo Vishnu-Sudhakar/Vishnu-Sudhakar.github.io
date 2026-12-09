@@ -394,7 +394,7 @@ main { position: relative; z-index: 2; }
   .timeline { padding-left: 30px; }
   .timeline__rail { left: 6px; }
   .job::before { left: -31px; }
-  .hero__hint { right: var(--pad); flex-wrap: wrap; bottom: 24px; }
+  .hero__hint { flex-wrap: wrap; }
   .scroll-cue { display: none; }
   .archive__filters { margin-left: 0; }
   .archive__stat { padding: 14px 16px; flex: 1; }
@@ -405,4 +405,24 @@ main { position: relative; z-index: 2; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
   .marquee__track { animation: none; }
+}
+
+/* ---------- touch / phone: calmer version ---------- */
+.is-touch .grain { animation: none; opacity: .04; }
+.is-touch .section__ghost, .is-touch .sphere-wrap, .is-touch .touch-fx, .is-touch .scroll-cue { display: none; }
+.is-touch .nav.is-scrolled { background: rgba(5,6,10,.92); }
+.is-touch .marquee { transform: none; }
+.is-touch .marquee__track { animation-duration: 70s; }
+.is-touch .skills__wrap { display: block; }
+.is-touch .art--rag i, .is-touch .art--candles i, .is-touch .art--wave i, .is-touch .art--chat i, .is-touch .art--grid, .is-touch .art--scan i:first-child { animation-duration: 8s; }
+.is-touch .pulse { animation: none; }
+.is-touch .card__inner { transition-duration: .6s; }
+.is-touch section[id] { scroll-margin-top: 80px; }
+@media (max-width: 900px) {
+  .section__head--right { flex-direction: row; justify-content: flex-start; text-align: left; }
+  .section { padding-top: 96px; }
+}
+@media (max-width: 600px) {
+  .loader__count { right: auto; left: var(--pad); bottom: 92px; font-size: 56px; }
+  .loader__label { bottom: 64px; font-size: 10px; letter-spacing: .16em; }
 }

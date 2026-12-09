@@ -173,7 +173,7 @@ export function createScene(canvas, { mobile = false, reduced = false } = {}) {
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   camera.position.set(0, 0, 9.5);
 
-  const N = mobile ? 9000 : 22000;
+  const N = mobile ? 5500 : 22000;
   const R = mulberry32(7);
   const shapes = {
     sphere: shapeSphere(N, R), helix: shapeHelix(N, R), knot: shapeKnot(N, R),
@@ -199,11 +199,11 @@ export function createScene(canvas, { mobile = false, reduced = false } = {}) {
 
   const ripples = Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, -99, 0));
   const uniforms = {
-    uTime: { value: 0 }, uMix: { value: 1 }, uSize: { value: (mobile ? 30 : 34) * DPR },
+    uTime: { value: 0 }, uMix: { value: 1 }, uSize: { value: (mobile ? 26 : 34) * DPR },
     uMouse: { value: new THREE.Vector2(9, 9) }, uMouseStrength: { value: 0 }, uAspect: { value: 1 },
-    uVel: { value: 0 }, uSwirl: { value: reduced ? 0.2 : 1 }, uRipples: { value: ripples },
+    uVel: { value: 0 }, uSwirl: { value: reduced ? 0.2 : (mobile ? 0.35 : 1) }, uRipples: { value: ripples },
     uColA: { value: new THREE.Color('#2de2ff') }, uColB: { value: new THREE.Color('#8b5cff') },
-    uColC: { value: new THREE.Color('#ffc857') }, uAlpha: { value: mobile ? 0.62 : 0.9 },
+    uColC: { value: new THREE.Color('#ffc857') }, uAlpha: { value: mobile ? 0.55 : 0.9 },
   };
   const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   const points = new THREE.Points(geo, mat);
@@ -219,7 +219,7 @@ export function createScene(canvas, { mobile = false, reduced = false } = {}) {
   scene.add(dust);
 
   // wireframe "core" orbiting rings
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0x2de2ff, wireframe: true, transparent: true, opacity: 0.08 });
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0x2de2ff, wireframe: true, transparent: true, opacity: mobile ? 0.035 : 0.08 });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.01, 6, 160), ringMat);
   const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.01, 6, 160), ringMat.clone());
   ring2.material.color.set(0x8b5cff);
@@ -228,7 +228,7 @@ export function createScene(canvas, { mobile = false, reduced = false } = {}) {
   let composer = null, bloom = null;
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), mobile ? 0.7 : 0.95, 0.55, 0.05);
+  bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), mobile ? 0.35 : 0.95, 0.55, 0.05);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 

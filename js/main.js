@@ -136,7 +136,7 @@ function initIntro() {
     .from('.hero__lede, .hero__ctas > *', { y: 40, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.8)
     .from('.hero__top > *, .hero__hint, .scroll-cue', { opacity: 0, y: -10, duration: 1, stagger: 0.08 }, 1)
     .from('.nav > *', { y: -30, opacity: 0, duration: 1, stagger: 0.06 }, 0.5);
-  if (scene) setTimeout(() => scene.ripple(0.35, 0, 1.4), 500);
+  if (scene) setTimeout(() => scene.ripple(0.35, 0, isTouch ? 0.5 : 1.4), 500);
 }
 
 /* ================= scroll-driven FX ================= */
@@ -168,7 +168,7 @@ function initScrollFX() {
   gsap.ticker.add(() => {
     const now = performance.now(), v = (scrollY - lastY) / Math.max(now - lastT, 1) * 16;
     lastY = scrollY; lastT = now;
-    if (scene) scene.setVelocity(v / 6);
+    if (scene) scene.setVelocity(v / (isTouch ? 24 : 6));
   });
 
   // hero parallax out
@@ -285,19 +285,14 @@ function initPointerFX() {
     if (!scene) return;
     const [nx, ny] = ndc(e.clientX, e.clientY);
     if (e.pointerType === 'mouse') { if (!interactive(e.target)) { scene.ripple(nx, ny, 1.2); spawn(e.clientX, e.clientY); } return; }
-    // touch / pen
-    scene.setPointer(nx, ny); scene.ripple(nx, ny, 1.3);
-    spawn(e.clientX, e.clientY);
-    if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {}
+    // touch / pen: one gentle ripple, nothing else
+    scene.ripple(nx, ny, 0.6);
   }, { passive: true });
 
   // touch drag (keeps tracking while the page scrolls)
-  let lastTrail = 0;
   addEventListener('touchmove', e => {
     const t = e.touches[0]; if (!t) return;
-    if (scene) scene.setPointer(...ndc(t.clientX, t.clientY));
-    const now = performance.now();
-    if (now - lastTrail > 45) { lastTrail = now; spawn(t.clientX, t.clientY, 'trail'); }
+    if (scene && !isTouch) scene.setPointer(...ndc(t.clientX, t.clientY));
   }, { passive: true });
   const release = () => scene && scene.releasePointer();
   addEventListener('touchend', release, { passive: true });
@@ -326,7 +321,7 @@ function initPointerFX() {
     const x = Math.max(-1, Math.min(1, e.gamma / 35)), y = Math.max(-1, Math.min(1, (e.beta - 45) / 35));
     scene.setTilt(x, y);
   };
-  if (isTouch && window.DeviceOrientationEvent) {
+  if (false && isTouch && window.DeviceOrientationEvent) { // tilt disabled on phones: too busy
     if (typeof DeviceOrientationEvent.requestPermission === 'function') {
       body.classList.add('has-gyro-prompt');
       $('#tiltBtn').addEventListener('click', async () => {
@@ -342,7 +337,7 @@ function initPointerFX() {
 
 /* ================= 3D tilt cards (mouse + touch) ================= */
 function initTilt() {
-  if (reduced) return;
+  if (reduced || isTouch) return;
   $$('[data-tilt]').forEach(el => {
     const g = document.createElement('span'); g.className = 'glare'; el.appendChild(g);
     const max = el.classList.contains('stat') ? 10 : 7;
@@ -394,7 +389,6 @@ function initFlipCards() {
       if (e.target.closest('a')) return;
       if (!isTouch && matchMedia('(hover: hover)').matches) return; // desktop flips on hover
       c.classList.toggle('is-flipped');
-      if (navigator.vibrate) try { navigator.vibrate(6); } catch (_) {}
     });
   });
 }
@@ -522,7 +516,7 @@ async function initGitHub() {
   }
 }
 function initTiltOn(els) {
-  if (reduced) return;
+  if (reduced || isTouch) return;
   els.forEach(el => {
     const g = document.createElement('span'); g.className = 'glare'; el.appendChild(g);
     el.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1), border-color .4s';
@@ -537,7 +531,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 /* ================= draggable 3D skill sphere ================= */
 function initSphere() {
-  const wrap = $('.sphere-wrap'), box = $('#tagSphere'); if (!box) return;
+  const wrap = $('.sphere-wrap'), box = $('#tagSphere'); if (!box || isTouch) return;
   const skills = ['o9 Solutions', 'Graph Cube', 'IBPL', 'Python', 'SQL', 'LangChain', 'RAG', 'GPT-4o', 'Gemini', 'Claude', 'Ollama', 'DeepSeek', 'N8N', 'ChromaDB', 'FastAPI', 'SSIS', 'Power BI', 'DAX', 'Neo4j', 'Node.js', 'TypeScript', 'R', 'VBA', 'AWS', 'GCP', 'Docker', 'Git', 'Jira', 'UiPath', 'Blue Prism', 'Power Automate', 'Figma', 'MQL5', 'MetaTrader 5', 'Supply Planning', 'UAT', 'Prompt Eng.', 'Agentic AI', 'LangFlow', 'Excel'];
   const N = skills.length, els = [], pts = [];
   skills.forEach((s, i) => {

@@ -63,7 +63,7 @@ async function boot() {
       new Promise((_, rej) => setTimeout(() => rej(new Error('scene load timeout')), 4500)),
     ]);
     if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]);
-    scene = mod.createScene($('#webgl'), { mobile: isTouch || narrow(), reduced });
+    scene = mod.createScene($('#webgl'), { mobile: isTouch || narrow(), reduced, theme: currentTheme() });
     window.__scene = scene;
   } catch (e) {
     console.warn('3D scene unavailable, continuing without it:', e);
@@ -96,6 +96,7 @@ function start() {
   initGitHub();
   initSphere();
   initMisc();
+  initTheme();
   if (hasGSAP) setTimeout(() => ScrollTrigger.refresh(), 400);
 }
 boot();
@@ -573,6 +574,25 @@ function initSphere() {
     }
   };
   render();
+}
+
+/* ================= theme toggle ================= */
+function currentTheme() { return document.documentElement.dataset.theme === 'lux' ? 'lux' : 'cosmic'; }
+function initTheme() {
+  const btn = $('#themeToggle'), label = $('#themeLabel');
+  const sync = () => { const lux = currentTheme() === 'lux'; label.textContent = lux ? 'Cosmic' : 'Gold'; btn.setAttribute('aria-label', lux ? 'Switch to cosmic theme' : 'Switch to gold theme'); };
+  sync();
+  btn.addEventListener('click', () => {
+    const next = currentTheme() === 'lux' ? 'cosmic' : 'lux';
+    const apply = () => {
+      if (next === 'lux') document.documentElement.dataset.theme = 'lux'; else delete document.documentElement.dataset.theme;
+      try { localStorage.setItem('vs-theme', next); } catch (_) {}
+      sync();
+    };
+    if (document.startViewTransition && !reduced) document.startViewTransition(apply); else apply();
+    if (scene) { scene.setTheme(next); scene.ripple(0, 0, isTouch ? 0.5 : 1.2); }
+    if (hasGSAP) setTimeout(() => ScrollTrigger.refresh(), 300);
+  });
 }
 
 /* ================= misc ================= */

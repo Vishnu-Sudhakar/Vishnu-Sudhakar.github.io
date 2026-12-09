@@ -5,6 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 function mulberry32(a) {
   return function () {
@@ -164,7 +165,7 @@ void main(){
   gl_FragColor = vec4(col * (1.0 + vGlow * 1.8), a * uAlpha * fade);
 }`;
 
-export function createScene(canvas, { mobile = false, reduced = false } = {}) {
+export function createScene(canvas, { mobile = false, reduced = false, theme = 'cosmic' } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
   const DPR = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
   renderer.setPixelRatio(DPR);
@@ -229,6 +230,37 @@ export function createScene(canvas, { mobile = false, reduced = false } = {}) {
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), mobile ? 0.35 : 0.95, 0.55, 0.05);
+
+  /* ---------- themes ---------- */
+  const baseAlpha = uniforms.uAlpha.value;
+  const THEMES = {
+    cosmic: { a: '#2de2ff', b: '#8b5cff', c: '#ffc857', r1: '#2de2ff', r2: '#8b5cff', dust: '#6f7cff', alpha: baseAlpha, bloom: mobile ? 0.35 : 0.95, thr: 0.05, gold: 0 },
+    lux:    { a: '#9c7426', b: '#e9c870', c: '#fff3d1', r1: '#d4af37', r2: '#8c6828', dust: '#c9a24a', alpha: baseAlpha * 0.8, bloom: mobile ? 0.25 : 0.45, thr: 0.6, gold: 1 },
+  };
+  const tgt = { a: new THREE.Color(), b: new THREE.Color(), c: new THREE.Color(), r1: new THREE.Color(), r2: new THREE.Color(), dust: new THREE.Color(), alpha: baseAlpha, bloom: 0.95, thr: 0.05, gold: 0 };
+  let themeName = 'cosmic';
+  function setTheme(name, instant = false) {
+    const t = THEMES[name] || THEMES.cosmic; themeName = THEMES[name] ? name : 'cosmic';
+    ['a', 'b', 'c', 'r1', 'r2', 'dust'].forEach(k => tgt[k].set(t[k]));
+    tgt.alpha = t.alpha; tgt.bloom = t.bloom; tgt.thr = t.thr; tgt.gold = t.gold;
+    if (instant) {
+      uniforms.uColA.value.copy(tgt.a); uniforms.uColB.value.copy(tgt.b); uniforms.uColC.value.copy(tgt.c);
+      ring.material.color.copy(tgt.r1); ring2.material.color.copy(tgt.r2); dust.material.color.copy(tgt.dust);
+      uniforms.uAlpha.value = tgt.alpha; bloom.strength = tgt.bloom; bloom.threshold = tgt.thr;
+    }
+  }
+
+  /* ---------- the gold object (lux theme) ---------- */
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xc49a45, metalness: 1, roughness: 0.3, envMap: envTex, envMapIntensity: 0.85 });
+  const goldObj = new THREE.Mesh(new THREE.TorusKnotGeometry(0.95, 0.27, mobile ? 140 : 260, mobile ? 18 : 36, 2, 3), goldMat);
+  const keyLight = new THREE.DirectionalLight(0xfff1cc, 1.6); keyLight.position.set(3, 4, 6);
+  scene.add(keyLight);
+  goldObj.scale.setScalar(0.001); goldObj.visible = false;
+  group.add(goldObj);
+  let goldScale = 0;
+  setTheme(theme, true);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
@@ -315,6 +347,19 @@ export function createScene(canvas, { mobile = false, reduced = false } = {}) {
     group.rotation.y = rotY + mouse.x * 0.25 * (mouse.x < 5 ? 1 : 0) + tilt.x * 0.6;
     group.rotation.x += ((target.tiltX + tilt.y * 0.5) - group.rotation.x) * 0.05;
     ring.rotation.set(t * 0.13, t * 0.21, 0); ring2.rotation.set(-t * 0.09, t * 0.05, t * 0.1);
+    // theme crossfade
+    const k = 0.05;
+    uniforms.uColA.value.lerp(tgt.a, k); uniforms.uColB.value.lerp(tgt.b, k); uniforms.uColC.value.lerp(tgt.c, k);
+    ring.material.color.lerp(tgt.r1, k); ring2.material.color.lerp(tgt.r2, k); dust.material.color.lerp(tgt.dust, k);
+    uniforms.uAlpha.value += (tgt.alpha - uniforms.uAlpha.value) * k;
+    bloom.strength += (tgt.bloom - bloom.strength) * k; bloom.threshold += (tgt.thr - bloom.threshold) * k;
+    const wantGold = tgt.gold && (current === 'sphere' || current === 'galaxy' || current === 'helix') ? (current === 'helix' ? 0.6 : 1) : 0;
+    goldScale += (wantGold - goldScale) * 0.04;
+    goldObj.visible = goldScale > 0.01;
+    if (goldObj.visible) {
+      goldObj.scale.setScalar(goldScale * (isNarrow ? 0.55 : 1.0)); goldObj.position.y = isNarrow ? 0.85 : 0;
+      goldObj.rotation.set(t * 0.18 + mouse.y * 0.2 * (mouse.y < 5 ? 1 : 0), -rotY + t * 0.27, t * 0.07);
+    }
     dust.rotation.y = t * 0.01;
     camera.position.x += ((mouse.x < 5 ? mouse.x * 0.35 : 0) + tilt.x * 0.8 - camera.position.x) * 0.04;
     camera.position.y += ((mouse.y < 5 ? mouse.y * 0.25 : 0) + tilt.y * 0.5 - camera.position.y) * 0.04;
@@ -328,5 +373,5 @@ export function createScene(canvas, { mobile = false, reduced = false } = {}) {
     else if (!running) { running = true; clock.getDelta(); requestAnimationFrame(frame); }
   });
 
-  return { morphTo, setPointer, releasePointer, ripple, setVelocity, setTilt, get shape() { return current; }, particleCount: N };
+  return { morphTo, setPointer, releasePointer, ripple, setVelocity, setTilt, setTheme, get theme() { return themeName; }, get shape() { return current; }, particleCount: N };
 }

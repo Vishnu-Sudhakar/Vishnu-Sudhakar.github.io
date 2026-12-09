@@ -13,9 +13,13 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060a'/%3E%3Ctext x='32' y='43' font-family='Arial Black' font-size='28' text-anchor='middle' fill='%232de2ff'%3EVS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/night.css">
   <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    // Night edition runs from 21:00 to 09:00 in the visitor's local time. ?mode=day|night overrides.
+    (function () { var h = new Date().getHours(), q = new URLSearchParams(location.search).get('mode');
+      if (q === 'night' || (q !== 'day' && (h >= 21 || h < 9))) document.documentElement.dataset.mode = 'night'; })();
     try { if (localStorage.getItem('vs-theme') === 'lux') document.documentElement.dataset.theme = 'lux'; } catch (e) {}</script>
   <script type="importmap">
   { "imports": {
@@ -453,6 +457,147 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- ============ NIGHT EDITION (21:00–09:00 local) ============ -->
+  <template id="nightTpl">
+    <div class="n" id="night">
+      <canvas id="nightGL" aria-hidden="true"></canvas>
+
+      <header class="n-nav">
+        <a href="#n-top" class="n-nav__brand"><img src="assets/logo-vs.svg" alt="" width="26" height="26"><span>vishnu sudhakar</span></a>
+        <nav class="n-nav__links" aria-label="Sections">
+          <a href="#n-work">Work</a><a href="#n-loop">Projects</a><a href="#n-career">Career</a><a href="#n-skills">Skills</a>
+        </nav>
+        <div class="n-nav__right">
+          <span class="n-badge"><i></i>Night edition · till 9 AM</span>
+          <a href="mailto:vishnusudhakar097@gmail.com" class="n-pill">Say hello <span>→</span></a>
+        </div>
+      </header>
+
+      <main>
+        <!-- hero -->
+        <section class="n-hero" id="n-top" data-form="scatter">
+          <h1 class="n-hero__title" aria-label="Planned already. Now make it run.">
+            <span class="n-hero__l"><span>Planned</span><span>already</span></span>
+            <span class="n-hero__r"><span>Now make</span><span>it <em class="n-paren">(<b>run</b>)</em></span></span>
+          </h1>
+          <p class="n-note n-note--a">Vishnu Sudhakar turns supply chain data and repetitive work into systems that run themselves.</p>
+          <p class="n-note n-note--b">o9 platforms. Python plug-ins. AI agents. Five years at UST.</p>
+          <p class="n-note n-note--c">Bangalore, India</p>
+          <span class="n-scroll">Scroll</span>
+        </section>
+
+        <!-- vortex -->
+        <section class="n-vortex" id="n-work" data-form="vortex">
+          <div class="n-vortex__pin">
+            <p class="n-vortex__cap"><span class="n-count" id="nCount">22</span> projects, roles and skills.<br>One loop.</p>
+          </div>
+        </section>
+
+        <!-- split -->
+        <section class="n-split" data-form="wall">
+          <div class="n-split__text">
+            <h2>Five years of<br>the hard part</h2>
+            <div class="n-split__notes">
+              <p>Hypercare queues, data lineage, solver errors and three-hour chores. The jobs nobody else wants.</p>
+              <p>I take them on, find the root cause, then automate it away.</p>
+            </div>
+            <a href="#n-loop" class="n-pill">Explore projects <span>→</span></a>
+          </div>
+        </section>
+
+        <!-- list of work, cards re-form per item -->
+        <section class="n-list" id="n-loop" data-form="list">
+          <div class="n-list__pin">
+            <ol class="n-list__items" id="nList">
+              <li data-form="carousel"><span class="n-arrow">→</span><span class="n-name">o9 Platform</span><p>Config lead for o9 IBP &amp; Supply Planning: IBPL, active rules, Python &amp; R plug-ins, data readiness checks.</p></li>
+              <li data-form="ring"><span class="n-arrow">→</span><span class="n-name">AI Agents</span><p>LangChain, N8N and GPT-4o agents for internal tools and social-comment sentiment analysis.</p></li>
+              <li data-form="grid"><span class="n-arrow">→</span><span class="n-name">RAG</span><p>Chat with your own PDFs and DOCX files from Telegram: FastAPI, ChromaDB, Gemini, with sources cited.</p></li>
+              <li data-form="roll"><span class="n-arrow">→</span><span class="n-name">Quant</span><p>22 years of one-minute gold data, walk-forward tested and stressed against spread and slippage.</p></li>
+              <li data-form="field"><span class="n-arrow">→</span><span class="n-name">Forensics</span><p>Real photo or AI image? DCT, wavelets, EXIF and LSB checks rolled into one verdict.</p></li>
+              <li data-form="trail"><span class="n-arrow">→</span><span class="n-name">Automation</span><p>Python, VBA and RPA bots: one workflow went from 3 hours to 20 minutes, reporting effort fell 70%.</p></li>
+              <li data-form="stack"><span class="n-arrow">→</span><span class="n-name">Design</span><p>Where I started: Figma prototypes for internal tools, tested with users before handoff.</p></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- career "editor" panel -->
+        <section class="n-career" id="n-career" data-form="off">
+          <div class="n-career__wrap">
+            <div class="n-app" id="nApp">
+              <div class="n-app__bar"><i></i><i></i><i></i><span>career.timeline — Vishnu Sudhakar</span><b>Export</b></div>
+              <div class="n-app__body">
+                <aside class="n-app__side">
+                  <span class="n-app__label">Roles</span>
+                  <button class="n-role is-on" data-role="0"><img src="assets/posters/x-lead.svg" alt=""><span>Developer II · Config Lead</span></button>
+                  <button class="n-role" data-role="1"><img src="assets/posters/x-hypercare.svg" alt=""><span>Developer I · Supply Chain</span></button>
+                  <button class="n-role" data-role="2"><img src="assets/posters/x-api.svg" alt=""><span>Associate · Backend</span></button>
+                  <button class="n-role" data-role="3"><img src="assets/posters/x-award.svg" alt=""><span>Sony Spotlight Award</span></button>
+                </aside>
+                <div class="n-app__stage">
+                  <img class="n-app__poster" id="nPoster" src="assets/posters/x-lead.svg" alt="">
+                </div>
+                <aside class="n-app__inspect" id="nInspect"></aside>
+              </div>
+              <div class="n-app__tl">
+                <div class="n-app__ruler"><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+                <div class="n-track"><em>Edu</em><b class="n-clip n-clip--edu" style="left:0%;width:9%">Diploma</b><b class="n-clip n-clip--edu" style="left:27%;width:10%">B.Tech CSE</b></div>
+                <div class="n-track"><em>UST</em><b class="n-clip" data-role="2" style="left:44%;width:10%">NetApp · Backend</b><b class="n-clip" data-role="1" style="left:55%;width:14%">Sony · Hypercare</b><b class="n-clip n-clip--red" data-role="0" style="left:70%;width:30%">Config Lead · o9</b></div>
+                <div class="n-track"><em>★</em><b class="n-clip n-clip--gold" data-role="3" style="left:83%;width:7%">Award</b></div>
+                <i class="n-playhead" id="nPlayhead"></i>
+              </div>
+            </div>
+            <div class="n-career__side">
+              <h2><span class="n-arrow">→</span> Start from<br><span class="n-scr" id="nScr">something I shipped</span></h2>
+              <p>Five years, three client programmes, one award. Scroll to scrub the timeline, or pick a role.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- skills: chat + poster grid -->
+        <section class="n-skills" id="n-skills" data-form="off">
+          <div class="n-chat">
+            <div class="n-chat__head"><img src="assets/logo-vs.svg" alt="" width="22" height="22"><span>Ask Vishnu</span><em>usually replies in a day</em></div>
+            <div class="n-chat__log" id="nChat"></div>
+            <form class="n-chat__input" id="nAsk"><input id="nAskInput" placeholder="Ask me anything…" aria-label="Your question" autocomplete="off"><button aria-label="Send">↑</button></form>
+          </div>
+          <div class="n-skills__grid">
+            <figure><img src="assets/posters/s-o9.svg" alt="o9 platform"><figcaption>o9 · Graph Cube · IBPL</figcaption></figure>
+            <figure><img src="assets/posters/s-python.svg" alt="Python"><figcaption>Python · R · plug-ins</figcaption></figure>
+            <figure><img src="assets/posters/s-langchain.svg" alt="LangChain"><figcaption>LangChain · RAG · agents</figcaption></figure>
+            <figure><img src="assets/posters/s-sql.svg" alt="SQL and SSIS"><figcaption>SQL · SSIS · lineage</figcaption></figure>
+            <figure><img src="assets/posters/s-powerbi.svg" alt="Power BI"><figcaption>Power BI · DAX</figcaption></figure>
+            <figure><img src="assets/posters/s-n8n.svg" alt="N8N"><figcaption>N8N · UiPath · Power Automate</figcaption></figure>
+            <figure><img src="assets/posters/s-neo4j.svg" alt="Neo4j"><figcaption>Neo4j · Cypher</figcaption></figure>
+            <figure><img src="assets/posters/s-figma.svg" alt="Figma"><figcaption>Figma · UI/UX</figcaption></figure>
+          </div>
+        </section>
+
+        <!-- contact -->
+        <section class="n-contact" data-form="fall">
+          <h2>Ready when<br>you are</h2>
+          <a href="mailto:vishnusudhakar097@gmail.com" class="n-pill n-pill--big">vishnusudhakar097@gmail.com <span>→</span></a>
+        </section>
+      </main>
+
+      <footer class="n-foot">
+        <div class="n-foot__top">
+          <div>
+            <p class="n-foot__line">Planned already.<br>Now let's make it run.</p>
+            <a href="mailto:vishnusudhakar097@gmail.com" class="n-foot__mail">vishnusudhakar097@gmail.com</a>
+          </div>
+          <div class="n-foot__cols">
+            <div><h5>Sections</h5><a href="#n-work">Work</a><a href="#n-loop">Projects</a><a href="#n-career">Career</a><a href="#n-skills">Skills</a></div>
+            <div><h5>Socials</h5><a href="https://www.linkedin.com/in/vishnusudhakar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Vishnu-Sudhakar" target="_blank" rel="noopener">GitHub</a></div>
+            <div><h5>Editions</h5><span>Night · 9 PM – 9 AM</span><a href="?mode=day">See the day edition</a></div>
+          </div>
+        </div>
+        <div class="n-foot__mark"><img src="assets/logo-vs.svg" alt=""><span>vishnu</span></div>
+      </footer>
+    </div>
+  </template>
+
+
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -460,6 +605,6 @@
     // Safety net: never leave visitors staring at the loader if a CDN fails.
     setTimeout(function () { document.body.classList.remove('is-loading'); document.body.classList.add('is-ready'); }, 5000);
   </script>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/boot.js"></script>
 </body>
 </html>

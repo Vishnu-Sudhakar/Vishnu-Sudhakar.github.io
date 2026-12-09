@@ -461,6 +461,8 @@
   <template id="nightTpl">
     <div class="n" id="night">
       <canvas id="nightGL" aria-hidden="true"></canvas>
+      <div class="n-ruler" aria-hidden="true"><i class="n-ruler__ticks"></i><b class="n-ruler__mark"></b></div>
+      <div class="n-drag" id="nDrag" aria-hidden="true">Drag to spin</div>
 
       <header class="n-nav">
         <a href="#n-top" class="n-nav__brand"><img src="assets/logo-vs.svg" alt="" width="26" height="26"><span>vishnu sudhakar</span></a>
@@ -517,6 +519,8 @@
               <li data-form="trail"><span class="n-arrow">→</span><span class="n-name">Automation</span><p>Python, VBA and RPA bots: one workflow went from 3 hours to 20 minutes, reporting effort fell 70%.</p></li>
               <li data-form="stack"><span class="n-arrow">→</span><span class="n-name">Design</span><p>Where I started: Figma prototypes for internal tools, tested with users before handoff.</p></li>
             </ol>
+            <p class="n-list__desc" id="nListDesc" aria-live="polite"></p>
+            <span class="n-list__line" aria-hidden="true"></span>
           </div>
         </section>
 

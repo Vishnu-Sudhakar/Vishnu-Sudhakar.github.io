@@ -1,414 +1,463 @@
 <!DOCTYPE html>
-<html lang="zxx">
-
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Vishnu's Portfolio</title>
-
-  <!-- mobile responsive meta -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  
-  <!-- ** Plugins Needed for the Project ** -->
-  <!-- Bootstrap -->
-  <link rel="stylesheet" href="plugins/bootstrap/bootstrap.min.css">
-  <!-- slick slider -->
-  <link rel="stylesheet" href="plugins/slick/slick.css">
-  <!-- themefy-icon -->
-  <link rel="stylesheet" href="plugins/themify-icons/themify-icons.css">
-
-  <!-- Main Stylesheet -->
-  <link href="css/style.css" rel="stylesheet">
-  
-  <!--Favicon-->
-  <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
-  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vishnu Sudhakar · Supply Chain Developer & AI Engineer</title>
+  <meta name="description" content="Vishnu Sudhakar: o9 Solutions supply chain developer and AI engineer in Bangalore. 5+ years at UST building o9 platforms, Python plug-ins, agentic AI workflows and quant research tools.">
+  <meta name="theme-color" content="#05060a">
+  <meta property="og:title" content="Vishnu Sudhakar · Supply Chain Developer & AI Engineer">
+  <meta property="og:description" content="o9 platforms, agentic AI and 22 years of gold data. Touch the particles.">
+  <meta property="og:url" content="https://vishnusudhakar.com/">
+  <link rel="canonical" href="https://vishnusudhakar.com/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060a'/%3E%3Ctext x='32' y='43' font-family='Arial Black' font-size='28' text-anchor='middle' fill='%232de2ff'%3EVS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
 </head>
+<body class="is-loading">
 
-<body>
-  
+  <!-- preloader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__grid"></div>
+    <div class="loader__mark">VS</div>
+    <div class="loader__count"><span id="loadCount">0</span>%</div>
+    <div class="loader__line"><i id="loadBar"></i></div>
+    <div class="loader__label">booting particle universe</div>
+  </div>
 
-<header class="navigation fixed-top">
-  <nav class="navbar navbar-expand-lg navbar-dark">
-    <a class="navbar-brand font-tertiary h3" href="index.html"><img src="images/logo.png" alt=""></a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation"
-      aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+  <div class="touch-fx" id="touchFx" aria-hidden="true"></div>
 
-    <div class="collapse navbar-collapse text-center" id="navigation">
-      <ul class="navbar-nav ml-auto">
-        <li class="nav-item active">
-          <a class="nav-link" href="index.html">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="about.html">about</a>
-        </li>
-        
-        <li class="nav-item">
-          <a class="nav-link" href="portfolio.html">Portfolio</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="contact.html">Contact</a>
-        </li>
-      </ul>
-    </div>
-  </nav>
-</header>
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__logo" data-magnetic aria-label="Back to top"><span>V</span><span>S</span></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#about" data-scramble>About</a>
+      <a href="#experience" data-scramble>Experience</a>
+      <a href="#projects" data-scramble>Projects</a>
+      <a href="#archive" data-scramble>GitHub</a>
+      <a href="#skills" data-scramble>Skills</a>
+    </nav>
+    <a href="#contact" class="nav__cta" data-magnetic><span>Let's talk</span><i></i></a>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
 
-<!-- hero area -->
-<section class="hero-area bg-primary" id="parallax">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-11 mx-auto">
-        <h1 class="text-white font-tertiary">Hi! I’m <br> Vishnu. <br> A UI/UX designer, Software Developer</h1>
+  <div class="menu" id="menu" aria-hidden="true">
+    <a href="#about"><em>01</em>About</a>
+    <a href="#experience"><em>02</em>Experience</a>
+    <a href="#projects"><em>03</em>Projects</a>
+    <a href="#archive"><em>04</em>GitHub</a>
+    <a href="#skills"><em>05</em>Skills</a>
+    <a href="#contact"><em>06</em>Contact</a>
+    <div class="menu__foot">vishnusudhakar097@gmail.com</div>
+  </div>
+
+  <main id="smooth">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" data-shape="sphere">
+      <div class="hero__top">
+        <span class="chip"><i class="pulse"></i> Developer II · Config Lead @ UST</span>
+        <span class="mono hero__coords" id="clock">BLR · --:--:-- IST</span>
       </div>
-    </div>
-  </div>
-  <div class="layer-bg w-100">
-    <img class="img-fluid w-100" src="images/illustrations/leaf-bg.png" alt="bg-shape">
-  </div>
-  <div class="layer" id="l2">
-    <img src="images/illustrations/dots-cyan.png" alt="bg-shape">
-  </div>
-  <div class="layer" id="l3">
-    <img src="images/illustrations/leaf-orange.png" alt="bg-shape">
-  </div>
-  <div class="layer" id="l4">
-    <img src="images/illustrations/dots-orange.png" alt="bg-shape">
-  </div>
-  <div class="layer" id="l5">
-    <img src="images/illustrations/leaf-yellow.png" alt="bg-shape">
-  </div>
-  <div class="layer" id="l6">
-    <img src="images/illustrations/leaf-cyan.png" alt="bg-shape">
-  </div>
-  <div class="layer" id="l7">
-    <img src="images/illustrations/dots-group-orange.png" alt="bg-shape">
-  </div>
-  <div class="layer" id="l8">
-    <img src="images/illustrations/leaf-pink-round.png" alt="bg-shape">
-  </div>
-  <div class="layer" id="l9">
-    <img src="images/illustrations/leaf-cyan-2.png" alt="bg-shape">
-  </div>
-  <!-- social icon -->
-  <ul class="list-unstyled ml-5 mt-3 position-relative zindex-1">
-    
-    <li class="mb-3"><a class="text-white" href="https://www.instagram.com/vishnu._.sudhakar/"><i class="ti-instagram"></i></a></li>
-    
-    
-  </ul>
-  <!-- /social icon -->
-</section>
-<!-- /hero area -->
+      <p class="eyebrow reveal-up">Supply Chain Developer · o9 Solutions · AI Engineer</p>
+      <h1 class="hero__title" aria-label="Vishnu Sudhakar">
+        <span class="line"><span class="split">VISHNU</span></span>
+        <span class="line line--outline"><span class="split">SUDHAKAR</span></span>
+      </h1>
+      <div class="hero__role">
+        <span class="mono">&gt;</span> <span id="roleText">I build o9 supply chain systems</span><span class="caret"></span>
+      </div>
+      <div class="hero__bottom">
+        <p class="hero__lede reveal-up">5+ years at <b>UST</b> turning supply chain data, repetitive work and raw market ticks into systems that run themselves: <b>o9 platforms</b>, <b>Python plug-ins</b> and <b>AI agents</b>.</p>
+        <div class="hero__ctas reveal-up">
+          <a href="#projects" class="btn btn--solid" data-magnetic data-cursor="View"><span>See the work</span></a>
+          <a href="mailto:vishnusudhakar097@gmail.com" class="btn btn--ghost" data-magnetic data-cursor="Mail"><span>Get in touch</span></a>
+        </div>
+      </div>
+      <div class="hero__hint">
+        <span class="hint-desktop">Move · click to send a shockwave</span>
+        <span class="hint-touch">Touch &amp; drag the particles · tap for a shockwave</span>
+        <button class="tilt-btn" id="tiltBtn" type="button">Enable tilt</button>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span>scroll</span><i></i></div>
+    </section>
 
-<!-- about -->
-<section class="section">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-10 mx-auto text-center">
-        <p class="font-secondary paragraph-lg text-dark">Welcome to my portfolio! As an experienced Developer, my journey began with a focus on Node.js and JavaScript, enabling me to develop and deploy dynamic web applications. Progressing to the role of Developer 1, I broadened my expertise to encompass VBA programming for Microsoft Office applications, adding a powerful toolset to my repertoire..</p>
-        <a href="about.html" class="btn btn-transparent">know more</a>
+    <!-- marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>o9 Solutions</span><b>✦</b><span>Graph Cube</span><b>✦</b><span>IBPL</span><b>✦</b><span>LangChain</span><b>✦</b><span>Agentic AI</span><b>✦</b><span>Python</span><b>✦</b><span>RAG</span><b>✦</b><span>SSIS</span><b>✦</b><span>Supply Planning</span><b>✦</b><span>N8N</span><b>✦</b><span>MetaTrader 5</span><b>✦</b><span>Power BI</span><b>✦</b>
+        <span>o9 Solutions</span><b>✦</b><span>Graph Cube</span><b>✦</b><span>IBPL</span><b>✦</b><span>LangChain</span><b>✦</b><span>Agentic AI</span><b>✦</b><span>Python</span><b>✦</b><span>RAG</span><b>✦</b><span>SSIS</span><b>✦</b><span>Supply Planning</span><b>✦</b><span>N8N</span><b>✦</b><span>MetaTrader 5</span><b>✦</b><span>Power BI</span><b>✦</b>
       </div>
     </div>
-  </div>
-</section>
-<!-- /about -->
 
-<!-- skills -->
-<section class="section">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-12 text-center">
-        <h2 class="section-title">Skills</h2>
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" data-shape="helix">
+      <div class="section__head">
+        <span class="section__num">01</span>
+        <h2 class="section__title"><span class="split">About</span></h2>
+        <span class="section__ghost" aria-hidden="true">WHO · WHO · WHO · WHO ·</span>
       </div>
-      <div class="col-lg-3 col-sm-6 mb-4 mb-lg-0">
-        <div class="card shadow text-center">
-          <div class="position-relative rounded-top progress-wrapper" data-color="#fdb157">
-            <div class="wave" data-progress="70%"></div>
-          </div>
-          <div class="card-footer bg-white">
-            <h4 class="card-title">Front End (70%)</h4>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-3 col-sm-6 mb-4 mb-lg-0">
-        <div class="card shadow text-center">
-          <div class="position-relative rounded-top progress-wrapper" data-color="#9473e6">
-            <div class="wave" data-progress="80%"></div>
-          </div>
-          <div class="card-footer bg-white">
-            <h4 class="card-title">UI/UX Design (80%)</h4>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-3 col-sm-6 mb-4 mb-lg-0">
-        <div class="card shadow text-center">
-          <div class="position-relative rounded-top progress-wrapper" data-color="#bdecf6">
-            <div class="wave" data-progress="80%"></div>
-          </div>
-          <div class="card-footer bg-white">
-            <h4 class="card-title">Adobe Suite (80%)</h4>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-3 col-sm-6 mb-4 mb-lg-0">
-        <div class="card shadow text-center">
-          <div class="position-relative rounded-top progress-wrapper" data-color="#ffbcaa">
-            <div class="wave" data-progress="70%"></div>
-          </div>
-          <div class="card-footer bg-white">
-            <h4 class="card-title">MS Office 365 (70%)</h4>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- /skills -->
+      <p class="statement" id="statement">I sit where <em>supply chains</em> meet <em>software</em> and <em>AI</em>. I configure and extend the o9 platform for global planning teams, write the Python and IBPL that keep its data honest, and build automations and AI agents that turn three-hour chores into twenty-minute ones. After hours I stress-test trading ideas against twenty-two years of gold prices, because I'd rather find out an idea is wrong than hope it's right.</p>
 
-<!-- experience -->
-<section class="section">
-  <div class="container">
-    <div class="row justify-content-around">
-      <div class="col-lg-12 text-center">
-        <h2 class="section-title">Experience</h2>
+      <div class="stats">
+        <div class="stat" data-tilt><span class="stat__n" data-count="5" data-suffix="+">0</span><span class="stat__l">years at UST across NetApp, Sony and in-house o9 work</span></div>
+        <div class="stat" data-tilt><span class="stat__n" data-count="89" data-suffix="%">0</span><span class="stat__l">faster: an automated workflow that took 3 hours now takes 20 minutes</span></div>
+        <div class="stat" data-tilt><span class="stat__n" data-count="70" data-suffix="%">0</span><span class="stat__l">less manual effort from RPA bots for reports, extraction &amp; reconciliation</span></div>
+        <div class="stat" data-tilt><span class="stat__n" data-count="30" data-suffix="+">0</span><span class="stat__l">functional defects &amp; performance issues fixed on o9</span></div>
+        <div class="stat" data-tilt><span class="stat__n" data-count="22" data-suffix=" yrs">0</span><span class="stat__l">of one-minute XAUUSD data in my backtesting framework</span></div>
+        <div class="stat" data-tilt><span class="stat__n" data-count="6.8" data-decimals="1" data-suffix="M">0</span><span class="stat__l">price bars replayed with walk-forward &amp; Monte Carlo checks</span></div>
       </div>
-      <div class="col-lg-3 col-md-4 text-center">
-        <img src="images/experience/icon-1.png" alt="icon">
-        <p class="mb-0">Jul 2021 - Jul 2022</p>
-        <h4>Associate Software Developer</h4>
-        <h6 class="text-light">UST</h6>
-      </div>
-      <div class="col-lg-3 col-md-4 text-center">
-        <img src="images/experience/icon-2.png" alt="icon">
-        <p class="mb-0">Jul 2022 - Oct 2023</p>
-        <h4>Software Developer I</h4>
-        <h6 class="text-light">UST</h6>
-      </div>
-      <div class="col-lg-3 col-md-4 text-center">
-        <img src="images/experience/icon-3.png" alt="icon">
-        <p class="mb-0">Oct 2023 - Present</p>
-        <h4>Software Developer II</h4>
-        <h6 class="text-light">UST</h6>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ./experience -->
 
-<!-- education -->
-<section class="section position-relative">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-12 text-center">
-        <h2 class="section-title">Education</h2>
+      <div class="pillars">
+        <article class="pillar" data-tilt>
+          <div class="pillar__icon"><svg viewBox="0 0 48 48"><circle cx="10" cy="24" r="5"/><circle cx="38" cy="10" r="5"/><circle cx="38" cy="38" r="5"/><path d="M15 22 33 12M15 26l18 10M38 15v18"/></svg></div>
+          <h3>Supply chain</h3>
+          <p>o9 IBP &amp; Supply Planning, functional and technical. Graph Cube, IBPL, active rules, action buttons, SSIS data lineage and UAT/Hypercare.</p>
+        </article>
+        <article class="pillar" data-tilt>
+          <div class="pillar__icon"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="6"/><path d="M18 4v8M30 4v8M18 36v8M30 36v8M4 18h8M4 30h8M36 18h8M36 30h8"/><circle cx="24" cy="24" r="4"/></svg></div>
+          <h3>AI &amp; agents</h3>
+          <p>LangChain, N8N and GPT-4o agent workflows, RAG over private documents, prompt systems, and fully local LLMs on Ollama.</p>
+        </article>
+        <article class="pillar" data-tilt>
+          <div class="pillar__icon"><svg viewBox="0 0 48 48"><path d="M10 6v36M24 10v28M38 4v30"/><rect x="6" y="14" width="8" height="16"/><rect x="20" y="18" width="8" height="10"/><rect x="34" y="10" width="8" height="14"/></svg></div>
+          <h3>Quant research</h3>
+          <p>Event-driven backtesting, MT5 screeners and Telegram alerters, with every edge tested against spread, slippage and walk-forward splits.</p>
+        </article>
+        <article class="pillar" data-tilt>
+          <div class="pillar__icon"><svg viewBox="0 0 48 48"><path d="M8 40 20 8l8 20 12-8"/><circle cx="20" cy="8" r="3"/><circle cx="40" cy="20" r="3"/><path d="M6 44h36"/></svg></div>
+          <h3>Design</h3>
+          <p>I started in UI/UX. I still prototype internal tools in Figma and test them with users before handing them to developers.</p>
+        </article>
       </div>
-      <div class="col-lg-6 col-md-6 mb-80">
-        <div class="d-flex">
-          <div class="mr-lg-5 mr-3">
-            <i class="ti-medall icon icon-light icon-bg bg-white shadow rounded-circle d-block"></i>
-          </div>
-          <div>
-            <p class="text-dark mb-1">2017</p>
-            <h4>Assoc. Degree in Computer Hardware</h4>
-            <p class="mb-0 text-light">Govt. Polytechnic College, Chelakkara
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-6 col-md-6 mb-80">
-        <div class="d-flex">
-          <div class="mr-lg-5 mr-3">
-            <i class="ti-medall icon icon-light icon-bg bg-white shadow rounded-circle d-block"></i>
-          </div>
-          <div>
-            <p class="text-dark mb-1">2020</p>
-            <h4>Bachelor in CSE</h4>
-            <p class="mb-0 text-light">Kerala Technological University</p>
-          </div>
-        </div>
-      </div>
-      <!-- <div class="col-lg-6 col-md-6 mb-80">
-        <div class="d-flex">
-          <div class="mr-lg-5 mr-3">
-            <i class="ti-medall icon icon-light icon-bg bg-white shadow rounded-circle d-block"></i>
-          </div> -->
-          <!-- <div>
-            <p class="text-dark mb-1">2000</p>
-            <h4>Higher Secondary Certificat</h4>
-            <p class="mb-0 text-light">Cardiff School</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-6 col-md-6 mb-80">
-        <div class="d-flex">
-          <div class="mr-lg-5 mr-3">
-            <i class="ti-medall icon icon-light icon-bg bg-white shadow rounded-circle d-block"></i>
-          </div>
-          <div>
-            <p class="text-dark mb-1">1998</p>
-            <h4>Secondary School Certificate</h4>
-            <p class="mb-0 text-light">Cardiff School</p>
-          </div> -->
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- bg image -->
-  <img class="img-fluid edu-bg-image w-100" src="images/backgrounds/education-bg.png" alt="bg-image">
-</section>
-<!-- /education -->
+    </section>
 
-<!-- services -->
-<section class="section">
-  <div class="container">
-    <div class="row">
-      <div class="col-12 text-center">
-        <h2 class="section-title">Services</h2>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section experience" id="experience" data-shape="knot">
+      <div class="section__head section__head--right">
+        <span class="section__num">02</span>
+        <h2 class="section__title"><span class="split">Experience</span></h2>
+        <span class="section__ghost" aria-hidden="true">UST · o9 · SONY · NETAPP ·</span>
       </div>
-      <div class="col-md-4 mb-4 mb-md-0">
-        <div class="card hover-shadow shadow">
-          <div class="card-body text-center px-4 py-5">
-            <i class="ti-palette icon mb-5 d-inline-block"></i>
-            <h4 class="mb-4">UI Design</h4>
-            <p>Firstly, design the work, workflow and graphics</p>
+
+      <div class="timeline">
+        <div class="timeline__rail"><i id="railFill"></i></div>
+
+        <article class="job" data-tilt>
+          <div class="job__meta"><span class="job__date">Oct 2023 — Present</span><span class="job__co">UST</span></div>
+          <h3 class="job__title">Software Developer II · Config Lead</h3>
+          <ul>
+            <li>Part of an initiative to <b>automate Data Readiness Checks</b> before data loads into the o9 tenant, replacing manual validation with automated processes.</li>
+            <li>Built and deployed <b>AI-powered agents</b> for business automation and internal productivity tools, plus reusable, context-aware <b>prompt templates</b> for conversational AI.</li>
+            <li>Automated reporting and data workflows in <b>Python &amp; VBA</b>, cutting one from <b>3 hours to 20 minutes</b>.</li>
+            <li>Built <b>UiPath &amp; Blue Prism</b> bots for reports, extraction and reconciliation that cut manual effort by <b>70%</b>, and <b>Power BI dashboards</b> that track business KPIs.</li>
+            <li>Designed UI/UX prototypes in <b>Figma</b> for enterprise apps and internal tools.</li>
+            <li>Completed o9 Education Services workshops and <b>o9 Academy certifications</b>.</li>
+          </ul>
+          <div class="tags"><span>o9</span><span>AI agents</span><span>N8N</span><span>Python</span><span>UiPath</span><span>Power BI</span></div>
+        </article>
+
+        <article class="job" data-tilt>
+          <div class="job__meta"><span class="job__date">Jul 2022 — Oct 2023</span><span class="job__co">UST · Sony programme</span></div>
+          <h3 class="job__title">Software Developer I · Supply Chain Developer</h3>
+          <ul>
+            <li><b>Led a team of 3 consultants</b> through Hypercare after go-live for FG, SFG and KP planners.</li>
+            <li>Built custom functionality in <b>IBPL, JavaScript &amp; Python</b>: action buttons, procedures, active rules and plug-ins.</li>
+            <li>Designed the architecture for <b>Python &amp; R CSV-validation plug-ins</b> and trained the team to build them.</li>
+            <li>POC for UAT &amp; Hypercare incidents. Fixed <b>30+ functional defects</b> and closed every Jira incident within 2 days, keeping a zero backlog.</li>
+            <li>SSIS data lineage from source into o9's <b>Graph Cube</b>, with validations to prevent supply chain solver errors. Custom reports for demand fulfilment &amp; shortage analysis.</li>
+            <li>Trained MuleSoft teams on o9 processes; contributed to the o9 <b>Centre of Excellence</b>.</li>
+          </ul>
+          <div class="tags"><span>IBPL</span><span>Graph Cube</span><span>SSIS</span><span>SQL</span><span>R</span><span>JavaScript</span></div>
+        </article>
+
+        <article class="job" data-tilt>
+          <div class="job__meta"><span class="job__date">Jul 2021 — Jul 2022</span><span class="job__co">UST · NetApp</span></div>
+          <h3 class="job__title">Associate Software Developer · Backend</h3>
+          <ul>
+            <li>Built <b>RESTful APIs in Node.js &amp; TypeScript</b> for internal tools that monitor system performance in real time.</li>
+            <li>Delivered on time across <b>3 major release cycles</b> in Agile sprints (Git, Jira, CI/CD).</li>
+            <li>Supported AWS-based backend workflows for internal enterprise systems.</li>
+          </ul>
+          <div class="tags"><span>Node.js</span><span>TypeScript</span><span>AWS</span><span>REST</span></div>
+        </article>
+
+        <div class="milestones">
+          <article class="milestone milestone--gold" data-tilt>
+            <span class="milestone__k">Award · Dec 2024</span>
+            <h4>Sony Spotlight Award</h4>
+            <p>Recognised for outstanding contributions to automation and workflow optimisation.</p>
+          </article>
+          <article class="milestone" data-tilt>
+            <span class="milestone__k">Education · 2020</span>
+            <h4>B.Tech, Computer Science</h4>
+            <p>Vidya Academy of Science &amp; Technology, Kerala</p>
+          </article>
+          <article class="milestone" data-tilt>
+            <span class="milestone__k">Education · 2017</span>
+            <h4>Diploma, Computer Hardware</h4>
+            <p>Govt. Polytechnic College, Chelakkara</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS (horizontal) ============ -->
+    <section class="projects" id="projects" data-shape="candles">
+      <div class="projects__pin">
+        <div class="section__head projects__head">
+          <span class="section__num">03</span>
+          <h2 class="section__title"><span class="split">Projects</span></h2>
+          <span class="projects__hint mono"><span class="hint-desktop">scroll →</span><span class="hint-touch">swipe → · tap a card to flip</span></span>
+        </div>
+        <div class="hscroll" id="hscroll">
+          <div class="hscroll__track" id="hTrack">
+
+            <article class="card" data-flip>
+              <div class="card__inner">
+                <div class="card__face card__front">
+                  <div class="card__art art--rag"><i></i><i></i><i></i><i></i><i></i></div>
+                  <span class="card__idx">01</span>
+                  <h3>RAG Document Intelligence + Telegram Bot</h3>
+                  <p>Chat with large PDF/DOCX files from Telegram and get grounded answers with their sources cited.</p>
+                  <div class="tags"><span>FastAPI</span><span>ChromaDB</span><span>Gemini</span><span>Ollama</span></div>
+                  <span class="card__flip">flip ↻</span>
+                </div>
+                <div class="card__face card__back">
+                  <h4>Under the hood</h4>
+                  <ul>
+                    <li>Semantic chunking with hash-based re-ingestion, so unchanged files are never re-embedded.</li>
+                    <li>Source attribution on every answer.</li>
+                    <li>A fully local twin on Ollama + DeepSeek, GPU-accelerated with no cloud dependency.</li>
+                  </ul>
+                  <a href="https://github.com/Vishnu-Sudhakar/Telegram-LLM-Bot-With-Custom-Dataset" target="_blank" rel="noopener" class="card__link">View repo ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card--gold" data-flip>
+              <div class="card__inner">
+                <div class="card__face card__front">
+                  <div class="card__art art--candles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <span class="card__idx">02</span>
+                  <h3>Quant Research Framework · XAUUSD</h3>
+                  <p>An event-driven backtester over 22 years of one-minute gold data, built to prove ideas wrong before risking money on them.</p>
+                  <div class="tags"><span>Python</span><span>SQLite</span><span>MetaTrader 5</span><span>MQL5</span></div>
+                  <span class="card__flip">flip ↻</span>
+                </div>
+                <div class="card__face card__back">
+                  <h4>Rigor over hype</h4>
+                  <ul>
+                    <li>~6.8M one-minute bars with walk-forward splits, spread &amp; slippage stress tests and Monte Carlo resampling.</li>
+                    <li>Benchmarked LSTM and k-NN models against fixed-logic baselines and rejected them when they lost.</li>
+                    <li>A layered MT5 screener suite and paper-trading alerter with Telegram notifications and an LLM news-sentiment layer.</li>
+                  </ul>
+                  <span class="card__link card__link--muted">Private research</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-flip>
+              <div class="card__inner">
+                <div class="card__face card__front">
+                  <div class="card__art art--scan"><i></i><i></i></div>
+                  <span class="card__idx">03</span>
+                  <h3>AI Image Forensics Analyzer</h3>
+                  <p>Is this image real or AI-generated? Gives a verdict with a 0–100% confidence score.</p>
+                  <div class="tags"><span>Python</span><span>DCT/DWT</span><span>EXIF</span><span>LSB</span></div>
+                  <span class="card__flip">flip ↻</span>
+                </div>
+                <div class="card__face card__back">
+                  <h4>Forensics stack</h4>
+                  <ul>
+                    <li>Frequency-domain checks (DCT periodicity, wavelet DWT) that find diffusion fingerprints.</li>
+                    <li>EXIF extraction, smoothness, symmetry and LSB steganography checks.</li>
+                    <li>Combines every signal into one AI-vs-real verdict, with an optional JSON report export.</li>
+                  </ul>
+                  <a href="https://github.com/Vishnu-Sudhakar/AI-tampered-image-checker" target="_blank" rel="noopener" class="card__link">View repo ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-flip>
+              <div class="card__inner">
+                <div class="card__face card__front">
+                  <div class="card__art art--grid"></div>
+                  <span class="card__idx">04</span>
+                  <h3>o9 Data Readiness Automation</h3>
+                  <p>Automated checks that catch bad supply chain data before it reaches the o9 tenant.</p>
+                  <div class="tags"><span>o9</span><span>Python</span><span>R</span><span>IBPL</span></div>
+                  <span class="card__flip">flip ↻</span>
+                </div>
+                <div class="card__face card__back">
+                  <h4>Enterprise impact</h4>
+                  <ul>
+                    <li>Data Readiness Checks run before every load, replacing manual validation.</li>
+                    <li>Python &amp; R CSV-validation plug-ins whose architecture I designed and taught to the team.</li>
+                    <li>Validation of SSIS lineage into the Graph Cube prevents supply chain solver errors.</li>
+                  </ul>
+                  <span class="card__link card__link--muted">Client work · UST</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-flip>
+              <div class="card__inner">
+                <div class="card__face card__front">
+                  <div class="card__art art--wave"><i></i><i></i><i></i></div>
+                  <span class="card__idx">05</span>
+                  <h3>Social Comment Sentiment Analyzer</h3>
+                  <p>An agent that reads any YouTube video's or Reddit post's comments and tells you how people feel.</p>
+                  <div class="tags"><span>N8N</span><span>YouTube API</span><span>Reddit API</span><span>LLM</span></div>
+                  <span class="card__flip">flip ↻</span>
+                </div>
+                <div class="card__face card__back">
+                  <h4>How it works</h4>
+                  <ul>
+                    <li>An N8N agent pulls comments through the YouTube and Reddit APIs.</li>
+                    <li>Runs real-time sentiment analysis and summarisation with an LLM.</li>
+                    <li>Turns thousands of comments into one readable summary.</li>
+                  </ul>
+                  <span class="card__link card__link--muted">Agent workflow</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-flip>
+              <div class="card__inner">
+                <div class="card__face card__front">
+                  <div class="card__art art--chat"><i></i><i></i><i></i></div>
+                  <span class="card__idx">06</span>
+                  <h3>TestAI · LLM Chatbot</h3>
+                  <p>A web chatbot on DeepSeek's chat model, with a Flask backend and a deploy-ready Procfile.</p>
+                  <div class="tags"><span>Python</span><span>Flask</span><span>DeepSeek</span></div>
+                  <span class="card__flip">flip ↻</span>
+                </div>
+                <div class="card__face card__back">
+                  <h4>Stack</h4>
+                  <ul>
+                    <li>A Flask <code>/chat</code> endpoint that calls DeepSeek through the OpenAI-compatible SDK.</li>
+                    <li>An HTML chat front end served from Flask templates.</li>
+                    <li>Keys stay in <code>.env</code>, and a Procfile is ready for cloud deploys.</li>
+                  </ul>
+                  <a href="https://github.com/Vishnu-Sudhakar/TestAI" target="_blank" rel="noopener" class="card__link">View repo ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card--end">
+              <div class="card__end">
+                <span class="mono">+ more on GitHub</span>
+                <h3>Everything else lives in the archive ↓</h3>
+                <a href="#archive" class="btn btn--solid" data-magnetic><span>Open archive</span></a>
+              </div>
+            </article>
           </div>
         </div>
       </div>
-      <div class="col-md-4 mb-4 mb-md-0">
-        <div class="card active-bg-primary hover-shadow shadow">
-          <div class="card-body text-center px-4 py-5">
-            <i class="ti-vector icon mb-5 d-inline-block"></i>
-            <h4 class="mb-4">UX Design</h4>
-            <p>Study user patterns and understand the behaviour.</p>
-          </div>
+    </section>
+
+    <!-- ============ GITHUB ARCHIVE ============ -->
+    <section class="section archive" id="archive" data-shape="candles">
+      <div class="section__head">
+        <span class="section__num">04</span>
+        <h2 class="section__title"><span class="split">GitHub</span></h2>
+        <span class="section__ghost" aria-hidden="true">git push · git push · git push ·</span>
+      </div>
+      <div class="archive__bar">
+        <div class="archive__stat"><b id="ghRepos">19</b><span>public repos</span></div>
+        <div class="archive__stat"><b id="ghSince">2018</b><span>on GitHub since</span></div>
+        <div class="archive__stat"><b id="ghLangs">8</b><span>languages</span></div>
+        <div class="archive__filters" id="ghFilters" role="tablist">
+          <button class="is-on" data-f="all">All</button><button data-f="own">Original</button><button data-f="fork">Forks</button>
         </div>
       </div>
-      <div class="col-md-4 mb-4 mb-md-0">
-        <div class="card hover-shadow shadow">
-          <div class="card-body text-center px-4 py-5">
-            <i class="ti-panel icon mb-5 d-inline-block"></i>
-            <h4 class="mb-4">Interaction Design</h4>
-            <p>Learn, research the interaction inside each module</p>
-          </div>
+      <div class="repos" id="repos"><!-- filled by JS; static fallback below --></div>
+      <a href="https://github.com/Vishnu-Sudhakar?tab=repositories" target="_blank" rel="noopener" class="archive__all" data-magnetic>github.com/Vishnu-Sudhakar ↗</a>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section skills" id="skills" data-shape="galaxy">
+      <div class="section__head section__head--right">
+        <span class="section__num">05</span>
+        <h2 class="section__title"><span class="split">Skills</span></h2>
+        <span class="section__ghost" aria-hidden="true">STACK · STACK · STACK ·</span>
+      </div>
+      <div class="skills__wrap">
+        <div class="sphere-wrap">
+          <div class="sphere" id="tagSphere" aria-label="Interactive skill sphere. Drag to spin."></div>
+          <span class="sphere__hint mono"><span class="hint-desktop">drag to spin · click a skill</span><span class="hint-touch">swipe sideways to spin · tap a skill</span></span>
+        </div>
+        <div class="skillsets">
+          <div class="skillset" data-tilt><h4>o9 &amp; Supply Chain</h4><p>o9 Platform · Graph Cube · IBPL · Active Rules · Action Buttons · Supply &amp; Capacity Planning · Inventory Planning · SSIS · UAT · RCA</p></div>
+          <div class="skillset" data-tilt><h4>AI &amp; GenAI</h4><p>LangChain · AI Agents · RAG · Prompt Engineering · GPT-4o · Gemini · Claude · LLaMA · DeepSeek · Ollama · ChromaDB · N8N · LangFlow</p></div>
+          <div class="skillset" data-tilt><h4>Languages &amp; Backend</h4><p>Python · SQL · R · Node.js · TypeScript · JavaScript · VBA · FastAPI · MQL5</p></div>
+          <div class="skillset" data-tilt><h4>Data &amp; BI</h4><p>Power BI · DAX · Power Query · Neo4j (Cypher) · Excel · Statistical Methods</p></div>
+          <div class="skillset" data-tilt><h4>Cloud, Tools &amp; Automation</h4><p>AWS · GCP · Docker · Git · Bitbucket · Jira · UiPath · Blue Prism · Power Automate</p></div>
+          <div class="skillset" data-tilt><h4>Design</h4><p>Figma · UI/UX · Interaction Design · User Testing · HTML/CSS</p></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-<!-- /services -->
 
-<!-- portfolio -->
-<!-- <section class="section">
-  <div class="container">
-    <div class="row">
-      <div class="col-12 text-center">
-        <h2 class="section-title">Portfolio</h2>
+      <div class="certs">
+        <article class="cert" data-tilt><span class="cert__badge">o9</span><div><h4>o9 Solutions SCM Certification</h4><p>Supply chain, Graph Cube modelling, platform configuration</p></div></article>
+        <article class="cert" data-tilt><span class="cert__badge">N4j</span><div><h4>Neo4j Certified Professional</h4><p>Graph databases, Cypher, data modelling</p></div></article>
+        <article class="cert" data-tilt><span class="cert__badge">AI</span><div><h4>ChatGPT Prompt Engineering for Developers</h4><p>DeepLearning.AI &amp; OpenAI</p></div></article>
       </div>
-    </div>
-    <div class="row shuffle-wrapper">
-      <div class="col-lg-4 col-6 mb-4 shuffle-item">
-        <div class="position-relative rounded hover-wrapper">
-          <img src="images/portfolio/item-1.png" alt="portfolio-image" class="img-fluid rounded w-100">
-          <div class="hover-overlay">
-            <div class="hover-content">
-              <a class="btn btn-light btn-sm" href="project-single.html">view project</a>
-            </div>
-          </div>
+      <div class="marquee marquee--small marquee--rev" aria-label="o9 Academy courses completed">
+        <div class="marquee__track">
+          <span>o9 Platform Functional Overview</span><b>●</b><span>Technical Configuration L1 &amp; L2</span><b>●</b><span>Knowledge Masters in SCM</span><b>●</b><span>IBPL for Beginners</span><b>●</b><span>Profiling &amp; Fine Tuning in IBPL &amp; LS</span><b>●</b><span>Supply Chain Solver (SCS)</span><b>●</b><span>Mastering Technical Configuration</span><b>●</b><span>Action Buttons · Fieldbinding</span><b>●</b><span>Integrations using SSIS</span><b>●</b>
+          <span>o9 Platform Functional Overview</span><b>●</b><span>Technical Configuration L1 &amp; L2</span><b>●</b><span>Knowledge Masters in SCM</span><b>●</b><span>IBPL for Beginners</span><b>●</b><span>Profiling &amp; Fine Tuning in IBPL &amp; LS</span><b>●</b><span>Supply Chain Solver (SCS)</span><b>●</b><span>Mastering Technical Configuration</span><b>●</b><span>Action Buttons · Fieldbinding</span><b>●</b><span>Integrations using SSIS</span><b>●</b>
         </div>
       </div>
-      <div class="col-lg-4 col-6 mb-4 shuffle-item">
-        <div class="position-relative rounded hover-wrapper">
-          <img src="images/portfolio/item-2.png" alt="portfolio-image" class="img-fluid rounded w-100">
-          <div class="hover-overlay">
-            <div class="hover-content">
-              <a class="btn btn-light btn-sm" href="project-single.html">view project</a>
-            </div>
-          </div>
-        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" data-shape="text">
+      <p class="eyebrow">06 · Contact</p>
+      <h2 class="contact__title">
+        <span class="line"><span class="split">LET'S BUILD</span></span>
+        <span class="line line--outline"><span class="split">SOMETHING</span></span>
+      </h2>
+      <a href="mailto:vishnusudhakar097@gmail.com" class="contact__mail" data-magnetic data-cursor="Write">
+        <span>vishnusudhakar097@gmail.com</span>
+      </a>
+      <div class="contact__links">
+        <a href="https://www.linkedin.com/in/vishnusudhakar/" target="_blank" rel="noopener" class="social" data-magnetic><span>LinkedIn</span><i>↗</i></a>
+        <a href="https://github.com/Vishnu-Sudhakar" target="_blank" rel="noopener" class="social" data-magnetic><span>GitHub</span><i>↗</i></a>
+        <a href="mailto:vishnusudhakar097@gmail.com" class="social" data-magnetic><span>Email</span><i>↗</i></a>
+        <button type="button" class="social" id="copyMail" data-magnetic><span>Copy email</span><i>⧉</i></button>
       </div>
-      <div class="col-lg-4 col-6 mb-4 shuffle-item">
-        <div class="position-relative rounded hover-wrapper">
-          <img src="images/portfolio/item-3.png" alt="portfolio-image" class="img-fluid rounded w-100">
-          <div class="hover-overlay">
-            <div class="hover-content">
-              <a class="btn btn-light btn-sm" href="project-single.html">view project</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-6 mb-4 shuffle-item">
-        <div class="position-relative rounded hover-wrapper">
-          <img src="images/portfolio/item-4.png" alt="portfolio-image" class="img-fluid rounded w-100">
-          <div class="hover-overlay">
-            <div class="hover-content">
-              <a class="btn btn-light btn-sm" href="project-single.html">view project</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-6 mb-4 shuffle-item">
-        <div class="position-relative rounded hover-wrapper">
-          <img src="images/portfolio/item-5.png" alt="portfolio-image" class="img-fluid rounded w-100">
-          <div class="hover-overlay">
-            <div class="hover-content">
-              <a class="btn btn-light btn-sm" href="project-single.html">view project</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section> -->
-<!-- /portfolio -->
+      <footer class="footer">
+        <span>© <span id="year">2026</span> Vishnu Sudhakar</span>
+        <span class="mono">Bangalore, India · <span id="clock2">--:--</span> IST</span>
+        <span>Built by hand with Three.js &amp; GSAP</span>
+        <a href="#hero" class="footer__top" data-magnetic>Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-
-
-
-<!-- footer -->
-<footer class="bg-dark footer-section">
-  <div class="section">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-4">
-          <h5 class="text-light">Email</h5>
-          <p class="text-white paragraph-lg font-secondary">vishnusudhakar097@gmail.com</p>
-        </div>
-        <div class="col-md-4">
-          <h5 class="text-light">Phone</h5>
-          <p class="text-white paragraph-lg font-secondary">+91  97465 11151</p>
-        </div>
-        <div class="col-md-4">
-          <h5 class="text-light">Address</h5>
-          <p class="text-white paragraph-lg font-secondary">Desamanagalam, Thrissur, India</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="border-top text-center border-dark py-5">
-    <p class="mb-0 text-light">Copyright ©<script>
-        var CurrentYear = new Date().getFullYear()
-        document.write(CurrentYear)
-      </script> 
-  </div>
-</footer>
-<!-- /footer -->
-
-<!-- jQuery -->
-<script src="plugins/jQuery/jquery.min.js"></script>
-<!-- Bootstrap JS -->
-<script src="plugins/bootstrap/bootstrap.min.js"></script>
-<!-- slick slider -->
-<script src="plugins/slick/slick.min.js"></script>
-<!-- filter -->
-<script src="plugins/shuffle/shuffle.min.js"></script>
-
-<!-- Main Script -->
-<script src="js/script.js"></script>
-
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script>
+    // Safety net: never leave visitors staring at the loader if a CDN fails.
+    setTimeout(function () { document.body.classList.remove('is-loading'); document.body.classList.add('is-ready'); }, 5000);
+  </script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
